@@ -51,7 +51,7 @@ function BlogPost() {
         )}
 
         <div
-          className="prose text-white max-w-none"
+          className="article-prose"
           dangerouslySetInnerHTML={{ __html: post.content || '' }}
         />
       </article>
