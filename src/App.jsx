@@ -10,6 +10,7 @@ const Admin = lazy(() => import('./pages/Admin'))
 const CV = lazy(() => import('./pages/CV'))
 const RequestService = lazy(() => import('./pages/RequestService'))
 const Contact = lazy(() => import('./pages/Contact'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 function Loading() {
   return <div className="pt-32 text-center">Loading...</div>
@@ -32,6 +33,7 @@ function Layout() {
             <Route path="/request-service" element={<RequestService />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>
