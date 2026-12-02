@@ -1,60 +1,40 @@
-import { db } from './firebase'
-import {
-  collection,
-  addDoc,
-  getDocs,
-  getDoc,
-  doc,
-  updateDoc,
-  deleteDoc,
-  query,
-  orderBy,
-  where,
-  serverTimestamp,
-} from 'firebase/firestore'
+const postFiles = import.meta.glob('/content/posts/*.json', {
+  eager: true,
+  import: 'default',
+})
 
-const COLLECTION_NAME = 'blogPosts'
-
-export async function createPost({ title, content, excerpt, tags }) {
-  const slug = title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '')
-
-  const docRef = await addDoc(collection(db, COLLECTION_NAME), {
-    title,
-    content,
-    excerpt: excerpt || title,
-    tags: tags || [],
-    slug,
-    publishedAt: serverTimestamp(),
-    updatedAt: serverTimestamp(),
-  })
-  return docRef.id
+function slugFromPath(path) {
+  return path.split('/').pop().replace(/\.json$/, '')
 }
 
-export async function getPosts() {
-  const q = query(collection(db, COLLECTION_NAME), orderBy('publishedAt', 'desc'))
-  const snapshot = await getDocs(q)
-  return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }))
+function toDate(value) {
+  if (value instanceof Date) return value
+  const date = new Date(value || 0)
+  return Number.isNaN(date.getTime()) ? new Date(0) : date
 }
 
-export async function getPostBySlug(slug) {
-  const q = query(collection(db, COLLECTION_NAME), where('slug', '==', slug))
-  const snapshot = await getDocs(q)
-  if (snapshot.empty) return null
-  const doc = snapshot.docs[0]
-  return { id: doc.id, ...doc.data() }
+function normalize(path, data) {
+  const fallbackSlug = slugFromPath(path)
+
+  return {
+    slug: data.slug || fallbackSlug,
+    title: data.title || fallbackSlug,
+    excerpt: data.excerpt || '',
+    tags: Array.isArray(data.tags) ? data.tags : [],
+    date: toDate(data.date),
+    draft: Boolean(data.draft),
+    content: data.content || '',
+  }
 }
 
-export async function updatePost(id, data) {
-  const docRef = doc(db, COLLECTION_NAME, id)
-  await updateDoc(docRef, { ...data, updatedAt: serverTimestamp() })
+const posts = Object.entries(postFiles)
+  .map(([path, data]) => normalize(path, data))
+  .sort((a, b) => b.date - a.date)
+
+export function getPosts() {
+  return posts.filter((post) => !post.draft)
 }
 
-export async function deletePost(id) {
-  const docRef = doc(db, COLLECTION_NAME, id)
-  await deleteDoc(docRef)
+export function getPostBySlug(slug) {
+  return getPosts().find((post) => post.slug === slug) || null
 }
-
-

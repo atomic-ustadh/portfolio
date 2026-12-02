@@ -20,7 +20,6 @@ function Navbar() {
     { to: '/#services', label: 'Services' },
     { to: '/cv', label: 'CV' },
     { to: '/contact', label: 'Contact' },
-    { to: '/admin', label: 'Admin' },
   ]
 
   return (

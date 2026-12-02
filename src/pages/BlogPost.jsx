@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import ReactMarkdown from 'react-markdown'
-import rehypeRaw from 'rehype-raw'
 import { getPostBySlug } from '../lib/blogService'
 import SEO from '../components/SEO'
 
@@ -12,24 +10,21 @@ function BlogPost() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    async function fetchPost() {
-      try {
-        const data = await getPostBySlug(slug)
-        if (!data) throw new Error('Post not found')
-        setPost(data)
-      } catch (err) {
-        setError(err.message)
-      } finally {
-        setLoading(false)
-      }
+    const data = getPostBySlug(slug)
+    if (!data) {
+      setError('Post not found')
+      setPost(null)
+    } else {
+      setPost(data)
+      setError(null)
     }
-    fetchPost()
+    setLoading(false)
   }, [slug])
 
   if (loading) return <div className="pt-32 text-center">Loading...</div>
   if (error) return <div className="pt-32 text-center text-gray-600">{error}</div>
 
-  const date = post.publishedAt?.toDate?.() || new Date()
+  const date = post.date instanceof Date ? post.date : new Date()
 
   return (
     <div className="min-h-screen pt-24 pb-12 bg-black">
@@ -55,9 +50,10 @@ function BlogPost() {
           </div>
         )}
 
-        <div className="prose text-white max-w-none">
-          <ReactMarkdown rehypePlugins={[rehypeRaw]}>{post.content || ''}</ReactMarkdown>
-        </div>
+        <div
+          className="prose text-white max-w-none"
+          dangerouslySetInnerHTML={{ __html: post.content || '' }}
+        />
       </article>
     </div>
   )

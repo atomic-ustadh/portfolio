@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 function BlogCard({ post }) {
-  const date = post.publishedAt?.toDate?.() || new Date()
+  const date = post.date instanceof Date ? post.date : new Date()
 
   return (
     <Link to={`/blog/${post.slug}`} className="block p-6 transition-shadow border border-gray-700 hover:shadow-lg">

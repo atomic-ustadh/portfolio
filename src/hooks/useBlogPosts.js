@@ -1,25 +1,8 @@
-import { useState, useEffect } from 'react'
+import { useMemo } from 'react'
 import { getPosts } from '../lib/blogService'
 
 export function useBlogPosts() {
-  const [posts, setPosts] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const posts = useMemo(() => getPosts(), [])
 
-  useEffect(() => {
-    async function fetchPosts() {
-      try {
-        setLoading(true)
-        const data = await getPosts()
-        setPosts(data)
-      } catch (err) {
-        setError(err.message)
-      } finally {
-        setLoading(false)
-      }
-    }
-    fetchPosts()
-  }, [])
-
-  return { posts, loading, error }
+  return { posts, loading: false, error: null }
 }

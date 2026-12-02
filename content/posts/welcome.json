@@ -1,0 +1,8 @@
+{
+  "title": "Welcome to My Blog",
+  "date": "2026-12-02",
+  "excerpt": "This blog is now managed with Pages CMS. Posts live in the repository as JSON files.",
+  "tags": ["meta", "pages-cms"],
+  "draft": false,
+  "content": "<p>Welcome! This blog is now powered by <a href=\"https://pagescms.org\" target=\"_blank\" rel=\"noopener noreferrer\">Pages CMS</a> and no longer relies on Firebase.</p><p>Posts are stored as JSON files under <code>content/posts</code> and committed straight to the repository. Edit them from the Pages CMS dashboard, and Netlify rebuilds the site automatically on every change.</p><p>You can replace this post with your own content at any time.</p>"
+}

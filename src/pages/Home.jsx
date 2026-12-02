@@ -70,7 +70,7 @@ function Home() {
             </h2>
             <div className="max-w-3xl mx-auto text-lg leading-relaxed text-gray-700">
               <p className="mb-4">
-                I'm Abdurrahman Luqman Yusuf, a Frontend Developer and a
+                I&apos;m Abdurrahman Luqman Yusuf, a Frontend Developer and a
                 Linguist, with a B.A. in Arabic from the University of Abuja
                 (2019-2023) and currently pursuing my M.A. in Arabic Language
                 and Linguistics.
@@ -83,7 +83,7 @@ function Home() {
                 certification and a Silver Badge in Machine Learning.
               </p>
               <p>
-                I speak Arabic, English, Yoruba, and Hausa. Beyond coding, I've
+                I speak Arabic, English, Yoruba, and Hausa. Beyond coding, I&apos;ve
                 spent several years teaching Arabic and Islamic Studies, which
                 has strengthened my communication skills and passion for sharing
                 knowledge through technology.
