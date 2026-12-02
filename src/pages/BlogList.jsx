@@ -30,7 +30,7 @@ function BlogList() {
     <div className="min-h-screen pt-24 pb-12 bg-white">
       <div
         className="fixed inset-0 z-0 bg-fixed bg-center bg-cover"
-        style={{ backgroundImage: "url(/my_profile_e.png)" }}
+        style={{ backgroundImage: "url(/images/my_profile_e.png)" }}
       >
         <div className="absolute inset-0 bg-black/80" />
       </div>

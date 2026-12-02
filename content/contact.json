@@ -1,0 +1,20 @@
+{
+  "heading": "Contact Me",
+  "intro": "Have a question or want to work together? Send me a message!",
+  "form": {
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "messageLabel": "Message",
+    "submitLabel": "Send Message",
+    "successHeading": "Thank You!",
+    "successMessage": "Your message has been sent successfully.",
+    "errorMessage": "Something went wrong. Please try again."
+  },
+  "direct": {
+    "heading": "Or reach out directly:",
+    "email": "ibnluqmanalawfaaweey@gmail.com",
+    "emailLabel": "Send an E-mail",
+    "phone": "+2349065750161",
+    "phoneLabel": "Call Me"
+  }
+}

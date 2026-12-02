@@ -34,3 +34,174 @@ content:
         type: rich-text
         options:
           format: html
+
+  - name: home
+    label: Home Page
+    type: file
+    path: content/home.json
+    format: json
+    fields:
+      - name: hero
+        label: Hero
+        type: object
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: alias
+            label: Alias
+            type: string
+          - name: tagline
+            label: Tagline
+            type: text
+          - name: backgroundImage
+            label: Background image
+            type: image
+      - name: about
+        label: About
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: paragraphs
+            label: Paragraphs
+            type: text
+            list: true
+      - name: services
+        label: Services
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: items
+            label: Services
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+      - name: projects
+        label: Projects
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: items
+            label: Projects
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+              - name: technologies
+                label: Technologies
+                type: string
+                list: true
+              - name: image
+                label: Image
+                type: image
+              - name: liveDemo
+                label: Live demo URL
+                type: string
+              - name: github
+                label: GitHub URL
+                type: string
+              - name: gitissue
+                label: GitHub issues URL
+                type: string
+              - name: link
+                label: Other link
+                type: string
+      - name: skills
+        label: Skills
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: items
+            label: Skill groups
+            type: object
+            list: true
+            fields:
+              - name: category
+                label: Category
+                type: string
+                required: true
+              - name: skills
+                label: Skills
+                type: string
+                list: true
+
+  - name: contact
+    label: Contact Page
+    type: file
+    path: content/contact.json
+    format: json
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+      - name: intro
+        label: Intro text
+        type: text
+      - name: form
+        label: Form
+        type: object
+        fields:
+          - name: nameLabel
+            label: Name label
+            type: string
+          - name: emailLabel
+            label: Email label
+            type: string
+          - name: messageLabel
+            label: Message label
+            type: string
+          - name: submitLabel
+            label: Submit button label
+            type: string
+          - name: successHeading
+            label: Success heading
+            type: string
+          - name: successMessage
+            label: Success message
+            type: text
+          - name: errorMessage
+            label: Error message
+            type: text
+      - name: direct
+        label: Direct contact
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: email
+            label: Email address
+            type: string
+          - name: emailLabel
+            label: Email link label
+            type: string
+          - name: phone
+            label: Phone number
+            type: string
+            description: Include the country code, e.g. +2349065750161
+          - name: phoneLabel
+            label: Phone link label
+            type: string

@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import SEO from "../components/SEO";
 import starIcon from "../images/star.svg";
-import { projects, services, skills } from "../data/portfolioData";
+import { hero, about, services, projects, skills, headings } from "../lib/homeContent";
 
 function Home() {
   const { hash } = useLocation()
@@ -24,7 +24,7 @@ function Home() {
       {/* Background Image with Overlay */}
       <div
         className="fixed inset-0 z-0 bg-fixed bg-center bg-cover"
-        style={{ backgroundImage: "url(/my_profile_e.png)" }}
+        style={{ backgroundImage: `url(${hero.backgroundImage || "/images/my_profile_e.png"})` }}
       >
         <div className="absolute inset-0 bg-black/30" />
       </div>
@@ -35,14 +35,13 @@ function Home() {
         <section className="flex items-center justify-center min-h-screen px-4 mt-8">
           <div className="max-w-6xl text-left text-white">
             <h1 className="mt-20 mb-4 text-4xl font-bold md:text-7xl">
-              ABDURRAHMAN LUQMAN YUSUF
+              {hero.name}
             </h1>
             <p className="mb-2 text-left text-gray-300 text-md md:text-xl">
-              a.k.a Atomic Ustadh
+              {hero.alias}
             </p>
             <p className="mb-8 text-xl text-gray-200 md:text-xl">
-              B.A Arabic Language and Literature (UniAbuja) || Frontend
-              Developer || Translator || Teacher
+              {hero.tagline}
             </p>
             <div className="flex justify-center gap-4">
               <Link
@@ -66,28 +65,14 @@ function Home() {
         <section id="about" className="bg-white">
           <div className="max-w-6xl px-4 py-20 mx-auto">
             <h2 className="mb-8 text-3xl font-bold text-center md:text-4xl">
-              About Me
+              {headings.about}
             </h2>
             <div className="max-w-3xl mx-auto text-lg leading-relaxed text-gray-700">
-              <p className="mb-4">
-                I&apos;m Abdurrahman Luqman Yusuf, a Frontend Developer and a
-                Linguist, with a B.A. in Arabic from the University of Abuja
-                (2019-2023) and currently pursuing my M.A. in Arabic Language
-                and Linguistics.
-              </p>
-              <p className="mb-4">
-                My tech journey includes frontend development work on the
-                Incident Response Emergency System (iRES), website maintenance
-                at the University of Abuja, and a web editor internship at Moren
-                Technology Solutions. I hold an AWS Cloud Practitioner
-                certification and a Silver Badge in Machine Learning.
-              </p>
-              <p>
-                I speak Arabic, English, Yoruba, and Hausa. Beyond coding, I&apos;ve
-                spent several years teaching Arabic and Islamic Studies, which
-                has strengthened my communication skills and passion for sharing
-                knowledge through technology.
-              </p>
+              {about.paragraphs.map((paragraph, index) => (
+                <p key={index} className="mb-4 last:mb-0">
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </div>
         </section>
@@ -97,7 +82,7 @@ function Home() {
         <section id="services" className="text-white bg-black/20">
           <div className="max-w-6xl px-4 py-20 mx-auto">
             <h2 className="mb-12 text-3xl font-bold text-center md:text-4xl">
-              Services I Offer
+              {headings.services}
             </h2>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
               {services.map((service) => (
@@ -126,7 +111,7 @@ function Home() {
         <section id="projects" className="text-white bg-black/20">
           <div className="max-w-6xl px-4 py-20 mx-auto">
             <h2 className="mb-12 text-3xl font-bold text-center md:text-4xl">
-              Projects
+              {headings.projects}
             </h2>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
               {/* Project Card */}
@@ -241,7 +226,7 @@ function Home() {
         <section id="skills" className="text-white bg-black/20">
           <div className="max-w-6xl px-4 py-20 mx-auto">
             <h2 className="mb-12 text-3xl font-bold text-center md:text-4xl">
-              Skills
+              {headings.skills}
             </h2>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
               {skills.map((group) => (

@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import mail from '../images/mail.svg';
 import telephone from '../images/telephone.svg';
+import contact from '../../content/contact.json';
 
 function Contact() {
   const [status, setStatus] = useState('idle')
+  const { heading, intro, form: formContent, direct } = contact
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -25,15 +27,15 @@ function Contact() {
   return (
     <div className="min-h-screen pt-24 pb-12 text-white bg-black">
       <div className="max-w-2xl px-4 mx-auto">
-        <h1 className="mb-4 text-4xl font-bold text-center md:text-5xl">Contact Me</h1>
+        <h1 className="mb-4 text-4xl font-bold text-center md:text-5xl">{heading}</h1>
         <p className="mb-12 text-center text-gray-200">
-          Have a question or want to work together? Send me a message!
+          {intro}
         </p>
 
         {status === 'success' ? (
           <div className="py-12 text-center">
-            <h2 className="mb-4 text-2xl font-bold">Thank You!</h2>
-            <p className="text-gray-200">Your message has been sent successfully.</p>
+            <h2 className="mb-4 text-2xl font-bold">{formContent.successHeading}</h2>
+            <p className="text-gray-200">{formContent.successMessage}</p>
           </div>
         ) : (
           <form
@@ -47,7 +49,7 @@ function Contact() {
              <input name="bot-field" hidden />
             <div>
               <label htmlFor="name" className="block mb-2 text-sm font-medium">
-                Name
+                {formContent.nameLabel}
               </label>
               <input
                 type="text"
@@ -60,7 +62,7 @@ function Contact() {
 
             <div>
               <label htmlFor="email" className="block mb-2 text-sm font-medium">
-                Email
+                {formContent.emailLabel}
               </label>
               <input
                 type="email"
@@ -73,7 +75,7 @@ function Contact() {
 
             <div>
               <label htmlFor="message" className="block mb-2 text-sm font-medium">
-                Message
+                {formContent.messageLabel}
               </label>
               <textarea
                 name="message"
@@ -85,34 +87,34 @@ function Contact() {
             </div>
 
             {status === 'error' && (
-              <p className="text-gray-200">Something went wrong. Please try again.</p>
+              <p className="text-gray-200">{formContent.errorMessage}</p>
             )}
 
             <button
               type="submit"
               className="w-full py-3 font-semibold text-white transition-colors bg-gray-800 border border-black hover:bg-black hover:border-white"
             >
-              Send Message
+              {formContent.submitLabel}
             </button>
           </form>
         )}
 
         <div className="pt-8 mt-12 text-center border-t border-gray-700">
-          <p className="mb-6 text-white">Or reach out directly:</p>
+          <p className="mb-6 text-white">{direct.heading}</p>
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-8">
             <a
-              href="mailto:ibnluqmanalawfaaweey@gmail.com"
+              href={`mailto:${direct.email}`}
               className="flex items-center gap-2 text-white hover:text-gray-300 hover:underline"
             >
               <img src={mail} alt="" className="w-5 h-5 brightness-0 invert" />
-              Send an E-mail
+              {direct.emailLabel}
             </a>
             <a
-              href="tel:+2349065750161"
+              href={`tel:${direct.phone}`}
               className="flex items-center gap-2 text-white hover:text-gray-300 hover:underline"
             >
               <img src={telephone} alt="" className="w-5 h-5 brightness-0 invert" />
-              Call Me
+              {direct.phoneLabel}
             </a>
           </div>
         </div>

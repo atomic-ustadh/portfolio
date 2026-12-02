@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { services } from '../data/portfolioData'
+import { services } from '../lib/homeContent'
 
 function RequestService() {
   const [searchParams] = useSearchParams()
