@@ -31,17 +31,17 @@ function RequestService() {
   }
 
   return (
-    <div className="min-h-screen pt-24 pb-12 text-white bg-black">
-      <div className="max-w-2xl px-4 mx-auto">
-        <h1 className="mb-4 text-4xl font-bold text-center md:text-5xl">Request a Service</h1>
-        <p className="mb-12 text-center text-gray-200">
+    <div className="min-h-screen pt-24 pb-12 bg-surface text-on-surface">
+      <div className="max-w-2xl px-6 mx-auto">
+        <h1 className="mb-4 font-display text-headline-lg-mobile text-center text-on-surface md:text-headline-lg">Request a Service</h1>
+        <p className="mb-12 text-center text-body-lg text-on-surface-muted">
           Tell me what you need and I&apos;ll get back to you.
         </p>
 
         {status === 'success' ? (
           <div className="py-12 text-center">
-            <h2 className="mb-4 text-2xl font-bold">Thank You!</h2>
-            <p className="text-gray-200">
+            <h2 className="mb-4 font-display text-headline-md text-on-surface">Thank You!</h2>
+            <p className="text-body-md text-on-surface-muted">
               Your service request has been submitted. I&apos;ll reach out to you soon.
             </p>
           </div>
@@ -57,51 +57,51 @@ function RequestService() {
             <input name="bot-field" hidden />
 
             <div>
-              <label htmlFor="name" className="block mb-2 text-sm font-medium">Name</label>
+              <label htmlFor="name" className="block mb-2 text-label-lg text-on-surface">Name</label>
               <input
                 type="text"
                 name="name"
                 id="name"
                 required
-                className="w-full px-4 py-3 bg-black border border-gray-300 focus:outline-none"
+                className="w-full px-4 py-3 border rounded border-outline bg-surface-container text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="block mb-2 text-sm font-medium">Email</label>
+              <label htmlFor="email" className="block mb-2 text-label-lg text-on-surface">Email</label>
               <input
                 type="email"
                 name="email"
                 id="email"
                 required
-                className="w-full px-4 py-3 bg-black border border-gray-300 focus:outline-none"
+                className="w-full px-4 py-3 border rounded border-outline bg-surface-container text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="phone" className="block mb-2 text-sm font-medium">Phone (Whatsapp preferably)</label>
+              <label htmlFor="phone" className="block mb-2 text-label-lg text-on-surface">Phone (Whatsapp preferably)</label>
               <input
                 type="tel"
                 name="phone"
                 id="phone"
                 required
-                className="w-full px-4 py-3 bg-black border border-gray-300 focus:outline-none"
+                className="w-full px-4 py-3 border rounded border-outline bg-surface-container text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="service" className="block mb-2 text-sm font-medium">Service</label>
+              <label htmlFor="service" className="block mb-2 text-label-lg text-on-surface">Service</label>
               <select
                 name="service"
                 id="service"
                 required
                 value={selectedService}
                 onChange={(e) => setSelectedService(e.target.value)}
-                className="w-full px-4 py-3 text-white bg-black border border-gray-300 focus:outline-none"
+                className="w-full px-4 py-3 border rounded border-outline bg-surface-container text-body-md text-on-surface focus:border-primary focus:outline-none"
               >
-                <option value="" disabled className="text-gray-500">Select a service</option>
+                <option value="" disabled className="text-on-surface-muted">Select a service</option>
                 {services.map((s) => (
-                  <option key={s.title} value={s.title} className="text-white bg-black">
+                  <option key={s.title} value={s.title} className="text-on-surface bg-surface-container">
                     {s.title}
                   </option>
                 ))}
@@ -109,23 +109,23 @@ function RequestService() {
             </div>
 
             <div>
-              <label htmlFor="details" className="block mb-2 text-sm font-medium">Project Description</label>
+              <label htmlFor="details" className="block mb-2 text-label-lg text-on-surface">Project Description</label>
               <textarea
                 name="details"
                 id="details"
                 rows="6"
                 required
-                className="w-full px-4 py-3 bg-black border border-gray-300 resize-none focus:outline-none"
+                className="w-full px-4 py-3 border rounded resize-none border-outline bg-surface-container text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none"
               />
             </div>
 
             {status === 'error' && (
-              <p className="text-gray-200">Something went wrong. Please try again.</p>
+              <p className="text-body-md text-accent">Something went wrong. Please try again.</p>
             )}
 
             <button
               type="submit"
-              className="w-full py-3 font-semibold text-white transition-colors bg-gray-800 border border-black hover:bg-black hover:border-white"
+              className="w-full px-4 py-3 font-semibold transition-colors rounded-full bg-primary text-on-primary duration-state hover:bg-primary-container hover:text-on-primary-container"
             >
               Submit Request
             </button>

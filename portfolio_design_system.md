@@ -5,7 +5,7 @@ description: "An ink-black editorial portfolio system pairing soft lilac and lav
 
 ## Overview
 
-Ink & Ember Editorial is a dark-mode personal portfolio system built for Tomas Lindqvist—a student, teacher, and web developer. It balances editorial warmth with technical clarity: an ink-black canvas creates quiet depth, soft lilac carries primary interactive focus and academic/teaching highlights, and lava orange marks key actions, live engineering work, and focal accents.
+Ink & Ember Editorial is a dark-mode personal portfolio system built for Abdurrahman Luqman Yusuf — a student, teacher, and web developer. It balances editorial warmth with technical clarity: an ink-black canvas creates quiet depth, soft lilac carries primary interactive focus and academic/teaching highlights, and lava orange marks key actions, live engineering work, and focal accents.
 
 The visual language draws from **Minimalism** and **Editorial** print systems: generous whitespace, borderless tonal surface steps, expressive serif display typography, and monospace metadata.
 

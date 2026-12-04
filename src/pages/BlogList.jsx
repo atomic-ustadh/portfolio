@@ -23,30 +23,30 @@ function BlogList() {
     setPage(1)
   }
 
-  if (loading) return <div className="pt-32 text-center">Loading...</div>
-  if (error) return <div className="pt-32 text-center text-gray-600">Error: {error}</div>
+  if (loading) return <div className="pt-32 text-center text-on-surface-muted">Loading...</div>
+  if (error) return <div className="pt-32 text-center text-on-surface-muted">Error: {error}</div>
 
   return (
-    <div className="min-h-screen pt-24 pb-12 bg-white">
+    <div className="min-h-screen pt-24 pb-12 bg-surface">
       <div
         className="fixed inset-0 z-0 bg-fixed bg-center bg-cover"
         style={{ backgroundImage: "url(/images/my_profile_e.png)" }}
       >
-        <div className="absolute inset-0 bg-black/80" />
+        <div className="absolute inset-0 bg-surface/80" />
       </div>
 
       <SEO title="Blog" description="Read technical articles and tutorials by atomicustadh" />
-      <div className="relative z-10 max-w-6xl px-4 mx-auto">
-        <h1 className="mb-2 text-4xl font-bold text-center text-white md:text-5xl">Blog</h1>
-        <p className="text=sm text-white text-center mb-2 ">Articles  ||  Journal Publications  ||  Tutorials</p>
+      <div className="relative z-10 max-w-container px-6 mx-auto">
+        <h1 className="mb-2 font-display text-headline-lg-mobile text-center text-on-surface md:text-headline-lg">Blog</h1>
+        <p className="mb-2 text-center font-mono text-label-sm uppercase tracking-[0.2em] text-on-surface-muted">Articles  ||  Journal Publications  ||  Tutorials</p>
             <br /> <br />
         {allTags.length > 0 && (
           <div className="flex justify-center mb-6 space-x-4">
-            <h4 className="mb-2 text-lg font-semibold text-white">Select Tags</h4>
+            <h4 className="mb-2 text-title-md text-on-surface">Select Tags</h4>
             <select
               value={selectedTag ?? ''}
               onChange={(e) => handleTagChange(e.target.value || null)}
-              className="px-2 py-2 text-sm bg-white focus:outline-none"
+              className="px-3 py-2 border rounded border-outline bg-surface-container font-mono text-label-sm text-on-surface focus:border-primary focus:outline-none"
             >
               <option value="">All</option>
               {allTags.map((tag) => (
@@ -57,7 +57,7 @@ function BlogList() {
         )}
 
         {paginatedPosts.length === 0 ? (
-          <p className="text-center text-gray-200">No posts yet.</p>
+          <p className="text-center text-on-surface-muted">No posts yet.</p>
         ) : (
           <>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -71,17 +71,17 @@ function BlogList() {
                 <button
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={page === 1}
-                  className="px-4 py-2 text-sm text-white bg-gray-800 disabled:opacity-40 hover:bg-black"
+                  className="px-4 py-2 font-mono transition-colors rounded-full bg-surface-container text-label-sm text-on-surface duration-state hover:bg-surface-container-high disabled:opacity-40"
                 >
                   Previous
                 </button>
-                <span className="text-sm text-white">
+                <span className="font-mono text-label-sm text-on-surface-muted">
                   {page} / {totalPages}
                 </span>
                 <button
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                   disabled={page === totalPages}
-                  className="px-4 py-2 text-sm text-white bg-gray-800 disabled:opacity-40 hover:bg-black"
+                  className="px-4 py-2 font-mono transition-colors rounded-full bg-surface-container text-label-sm text-on-surface duration-state hover:bg-surface-container-high disabled:opacity-40"
                 >
                   Next
                 </button>

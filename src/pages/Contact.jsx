@@ -25,17 +25,17 @@ function Contact() {
   }
 
   return (
-    <div className="min-h-screen pt-24 pb-12 text-white bg-black">
-      <div className="max-w-2xl px-4 mx-auto">
-        <h1 className="mb-4 text-4xl font-bold text-center md:text-5xl">{heading}</h1>
-        <p className="mb-12 text-center text-gray-200">
+    <div className="min-h-screen pt-24 pb-12 bg-surface text-on-surface">
+      <div className="max-w-2xl px-6 mx-auto">
+        <h1 className="mb-4 font-display text-headline-lg-mobile text-center text-on-surface md:text-headline-lg">{heading}</h1>
+        <p className="mb-12 text-center text-body-lg text-on-surface-muted">
           {intro}
         </p>
 
         {status === 'success' ? (
           <div className="py-12 text-center">
-            <h2 className="mb-4 text-2xl font-bold">{formContent.successHeading}</h2>
-            <p className="text-gray-200">{formContent.successMessage}</p>
+            <h2 className="mb-4 font-display text-headline-md text-on-surface">{formContent.successHeading}</h2>
+            <p className="text-body-md text-on-surface-muted">{formContent.successMessage}</p>
           </div>
         ) : (
           <form
@@ -48,7 +48,7 @@ function Contact() {
              <input type="hidden" name="form-name" value="contact-me-form" />
              <input name="bot-field" hidden />
             <div>
-              <label htmlFor="name" className="block mb-2 text-sm font-medium">
+              <label htmlFor="name" className="block mb-2 text-label-lg text-on-surface">
                 {formContent.nameLabel}
               </label>
               <input
@@ -56,12 +56,12 @@ function Contact() {
                 name="name"
                 id="name"
                 required
-                className="w-full px-4 py-3 bg-black border border-gray-300 focus:outline-none"
+                className="w-full px-4 py-3 border rounded border-outline bg-surface-container text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="block mb-2 text-sm font-medium">
+              <label htmlFor="email" className="block mb-2 text-label-lg text-on-surface">
                 {formContent.emailLabel}
               </label>
               <input
@@ -69,12 +69,12 @@ function Contact() {
                 name="email"
                 id="email"
                 required
-                className="w-full px-4 py-3 bg-black border border-gray-300 focus:outline-none"
+                className="w-full px-4 py-3 border rounded border-outline bg-surface-container text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="message" className="block mb-2 text-sm font-medium">
+              <label htmlFor="message" className="block mb-2 text-label-lg text-on-surface">
                 {formContent.messageLabel}
               </label>
               <textarea
@@ -82,36 +82,36 @@ function Contact() {
                 id="message"
                 rows="6"
                 required
-                className="w-full px-4 py-3 bg-black border border-gray-300 resize-none focus:outline-none"
+                className="w-full px-4 py-3 border rounded resize-none border-outline bg-surface-container text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none"
               />
             </div>
 
             {status === 'error' && (
-              <p className="text-gray-200">{formContent.errorMessage}</p>
+              <p className="text-body-md text-accent">{formContent.errorMessage}</p>
             )}
 
             <button
               type="submit"
-              className="w-full py-3 font-semibold text-white transition-colors bg-gray-800 border border-black hover:bg-black hover:border-white"
+              className="w-full px-4 py-3 font-semibold transition-colors rounded-full bg-primary text-on-primary duration-state hover:bg-primary-container hover:text-on-primary-container"
             >
               {formContent.submitLabel}
             </button>
           </form>
         )}
 
-        <div className="pt-8 mt-12 text-center border-t border-gray-700">
-          <p className="mb-6 text-white">{direct.heading}</p>
+        <div className="pt-8 mt-12 text-center border-t border-outline">
+          <p className="mb-6 text-body-md text-on-surface">{direct.heading}</p>
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-8">
             <a
               href={`mailto:${direct.email}`}
-              className="flex items-center gap-2 text-white hover:text-gray-300 hover:underline"
+              className="flex items-center gap-2 text-on-surface transition-colors duration-state hover:text-primary"
             >
               <img src={mail} alt="" className="w-5 h-5 brightness-0 invert" />
               {direct.emailLabel}
             </a>
             <a
               href={`tel:${direct.phone}`}
-              className="flex items-center gap-2 text-white hover:text-gray-300 hover:underline"
+              className="flex items-center gap-2 text-on-surface transition-colors duration-state hover:text-primary"
             >
               <img src={telephone} alt="" className="w-5 h-5 brightness-0 invert" />
               {direct.phoneLabel}

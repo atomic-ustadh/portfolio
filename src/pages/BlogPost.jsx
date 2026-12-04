@@ -21,29 +21,29 @@ function BlogPost() {
     setLoading(false)
   }, [slug])
 
-  if (loading) return <div className="pt-32 text-center">Loading...</div>
-  if (error) return <div className="pt-32 text-center text-gray-600">{error}</div>
+  if (loading) return <div className="pt-32 text-center text-on-surface-muted">Loading...</div>
+  if (error) return <div className="pt-32 text-center text-on-surface-muted">{error}</div>
 
   const date = post.date instanceof Date ? post.date : new Date()
 
   return (
-    <div className="min-h-screen pt-24 pb-12 bg-black">
+    <div className="min-h-screen pt-24 pb-12 bg-surface">
       <SEO title={post.title} description={post.excerpt} />
-      <article className="max-w-5xl px-4 mx-auto">
-        <Link to="/blog" className="inline-block mb-8 text-gray-300 hover:underline">
+      <article className="max-w-3xl px-6 mx-auto">
+        <Link to="/blog" className="inline-block mb-8 font-mono text-label-sm uppercase tracking-wider text-on-surface-muted transition-colors duration-state hover:text-primary">
           ← Back to Blog
         </Link>
 
-        <h1 className="mb-4 text-4xl font-bold text-white md:text-5xl">{post.title}</h1>
+        <h1 className="mb-4 font-display text-display-lg-mobile text-on-surface md:text-display-lg">{post.title}</h1>
 
-        <div className="mb-8 text-sm text-gray-400">
+        <div className="mb-8 font-mono text-label-sm text-on-surface-muted">
           <span>{date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
         </div>
 
         {post.tags?.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-8">
             {post.tags.map((tag) => (
-              <span key={tag} className="px-3 py-1 text-sm bg-gray-100">
+              <span key={tag} className="px-3 py-1 font-mono rounded-full bg-surface-container-high text-label-sm text-on-surface-muted">
                 {tag}
               </span>
             ))}

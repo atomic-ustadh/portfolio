@@ -23,12 +23,12 @@ function Navbar() {
   ]
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 text-white z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-black/50 backdrop-blur-sm' : 'bg-transparent'
+    <nav className={`fixed top-0 left-0 right-0 z-50 text-on-surface transition-all duration-300 ${
+      isScrolled ? 'bg-surface/70 backdrop-blur-md' : 'bg-transparent'
     }`}>
-      <div className="max-w-6xl px-4 mx-auto sm:px-6 lg:px-8">
+      <div className="max-w-container px-6 mx-auto lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link to="/" className="px-2 text-sm font-bold text-white border-2 border-black hover:border-white">
+          <Link to="/" className="px-2 text-title-md font-semibold text-on-surface border-2 border-outline transition-colors duration-state hover:border-primary">
             atomic <br></br> ustadh
           </Link>
 
@@ -39,9 +39,9 @@ function Navbar() {
                 to={link.to}
                 className={`${
                   location.pathname === link.to
-                    ? 'text-white font-bold'
-                    : 'text-gray-400 hover:text-white'
-                } transition-colors`}
+                    ? 'text-primary font-semibold'
+                    : 'text-on-surface-muted hover:text-on-surface'
+                } transition-colors duration-state`}
               >
                 {link.label}
               </Link>
@@ -50,7 +50,7 @@ function Navbar() {
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="p-2 text-gray-400 md:hidden hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+            className="p-2 text-on-surface-muted md:hidden hover:text-on-surface focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
             aria-label="Toggle menu"
           >
             <div className="flex flex-col justify-between w-6 h-5">
@@ -63,18 +63,16 @@ function Navbar() {
       </div>
 
       {isOpen && (
-        <div className={`md:hidden border-t border-gray-700 ${
-          isScrolled ? 'bg-black/90 backdrop-blur-sm' : 'bg-black/80 backdrop-blur-sm'
-        }`}>
+        <div className="md:hidden border-t border-outline bg-surface/95 backdrop-blur-md">
           {links.map((link) => (
             <Link
               key={link.to}
               to={link.to}
               onClick={() => setIsOpen(false)}
-              className={`block px-4 py-3 ${
+              className={`block px-6 py-3 ${
                 location.pathname === link.to
-                  ? 'text-white font-bold bg-gray-800'
-                  : 'text-gray-400 hover:text-white hover:bg-gray-700'
+                  ? 'text-primary font-semibold bg-surface-container'
+                  : 'text-on-surface-muted hover:text-on-surface hover:bg-surface-container'
               }`}
               aria-current={location.pathname === link.to ? 'page' : undefined}
             >

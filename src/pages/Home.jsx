@@ -26,33 +26,33 @@ function Home() {
         className="fixed inset-0 z-0 bg-fixed bg-center bg-cover"
         style={{ backgroundImage: `url(${hero.backgroundImage || "/images/my_profile_e.png"})` }}
       >
-        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 bg-surface/30" />
       </div>
       {/* Background Image with Overlay */}
 
       <div className="relative z-10">
         {/* Hero Section */}
-        <section className="flex items-center justify-center min-h-screen px-4 mt-8">
-          <div className="max-w-6xl text-left text-white">
-            <h1 className="mt-20 mb-4 text-4xl font-bold md:text-7xl">
+        <section className="flex items-center justify-center min-h-screen px-6 mt-8">
+          <div className="max-w-container text-left text-on-surface">
+            <h1 className="mt-20 mb-4 font-display text-display-lg-mobile text-on-surface md:text-display-lg">
               {hero.name}
             </h1>
-            <p className="mb-2 text-left text-gray-300 text-md md:text-xl">
+            <p className="mb-2 text-left font-mono text-label-sm uppercase tracking-[0.2em] text-primary">
               {hero.alias}
             </p>
-            <p className="mb-8 text-xl text-gray-200 md:text-xl">
+            <p className="max-w-2xl mb-8 text-body-lg text-on-surface-muted">
               {hero.tagline}
             </p>
             <div className="flex justify-center gap-4">
               <Link
                 to="/blog"
-                className="px-6 py-3 font-semibold text-black transition-colors bg-white border-2 hover:bg-black/5 hover:text-white hover:border-white"
+                className="px-6 py-3 font-semibold transition-colors rounded-full bg-primary text-on-primary duration-state hover:bg-primary-container hover:text-on-primary-container"
               >
                 Read Blog
               </Link>
               <Link
                 to="/contact"
-                className="px-6 py-3 font-semibold text-white transition-colors border-2 border-white hover:bg-white hover:text-black"
+                className="px-6 py-3 font-semibold transition-colors border rounded-full border-outline text-on-surface duration-state hover:border-primary hover:text-primary"
               >
                 Contact Me
               </Link>
@@ -62,12 +62,12 @@ function Home() {
         {/* Hero Section */}
 
         {/* About Me */}
-        <section id="about" className="bg-white">
-          <div className="max-w-6xl px-4 py-20 mx-auto">
-            <h2 className="mb-8 text-3xl font-bold text-center md:text-4xl">
+        <section id="about" className="bg-surface-container">
+          <div className="max-w-container px-6 py-16 mx-auto">
+            <h2 className="mb-8 font-display text-headline-lg-mobile text-center text-on-surface md:text-headline-lg">
               {headings.about}
             </h2>
-            <div className="max-w-3xl mx-auto text-lg leading-relaxed text-gray-700">
+            <div className="max-w-3xl mx-auto leading-relaxed text-body-lg text-on-surface-muted">
               {about.paragraphs.map((paragraph, index) => (
                 <p key={index} className="mb-4 last:mb-0">
                   {paragraph}
@@ -79,24 +79,24 @@ function Home() {
         {/* About Me */}
 
         {/* Services I Offer */}
-        <section id="services" className="text-white bg-black/20">
-          <div className="max-w-6xl px-4 py-20 mx-auto">
-            <h2 className="mb-12 text-3xl font-bold text-center md:text-4xl">
+        <section id="services" className="bg-surface/40 text-on-surface">
+          <div className="max-w-container px-6 py-16 mx-auto">
+            <h2 className="mb-12 font-display text-headline-lg-mobile text-center text-on-surface md:text-headline-lg">
               {headings.services}
             </h2>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
               {services.map((service) => (
                 <div
                   key={service.title}
-                  className="p-6 transition-shadow border border-gray-200 hover:shadow-lg"
+                  className="p-6 transition-colors border rounded-lg border-outline/60 bg-surface-container duration-state hover:bg-surface-container-high"
                 >
-                  <h3 className="mb-3 text-xl font-bold">{service.title}</h3>
-                  <p className="leading-relaxed text-gray-300">
+                  <h3 className="mb-3 text-title-lg text-on-surface">{service.title}</h3>
+                  <p className="leading-relaxed text-body-md text-on-surface-muted">
                     {service.description}
                   </p>
                   <Link
                     to={`/request-service?service=${encodeURIComponent(service.title)}`}
-                    className="inline-block px-4 py-2 mt-4 text-[10px] text-white bg-blue-500 rounded-lg hover:bg-blue-600"
+                    className="inline-block px-4 py-2 mt-4 font-semibold transition-colors rounded-full bg-accent text-label-lg text-on-accent duration-state hover:bg-accent-container hover:text-on-accent-container"
                   >
                     Request {service.title}
                   </Link>
@@ -108,9 +108,9 @@ function Home() {
         {/* Services I Offer */}
 
         {/* Projects */}
-        <section id="projects" className="text-white bg-black/20">
-          <div className="max-w-6xl px-4 py-20 mx-auto">
-            <h2 className="mb-12 text-3xl font-bold text-center md:text-4xl">
+        <section id="projects" className="bg-surface/40 text-on-surface">
+          <div className="max-w-container px-6 py-16 mx-auto">
+            <h2 className="mb-12 font-display text-headline-lg-mobile text-center text-on-surface md:text-headline-lg">
               {headings.projects}
             </h2>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -118,9 +118,9 @@ function Home() {
               {projects.map((project) => (
                 <div
                   key={project.title}
-                  className="p-6 transition-shadow border border-gray-700 hover:shadow-lg"
+                  className="p-6 transition-colors border rounded-lg border-outline/60 bg-surface-container duration-state hover:bg-surface-container-high"
                 >
-                  <div className="flex items-center justify-center h-48 mb-4 text-gray-400 bg-gray-800">
+                  <div className="flex items-center justify-center h-48 mb-4 overflow-hidden rounded bg-surface-container-high text-on-surface-muted">
                     {project.image ? (
                       <img
                         src={project.image}
@@ -128,15 +128,15 @@ function Home() {
                         className="object-cover w-full h-full"
                       />
                     ) : (
-                      <span className="text-gray-500">Image Not Available</span>
+                      <span className="text-on-surface-muted">Image Not Available</span>
                     )}
                   </div>
-                  <h3 className="mb-2 text-xl font-bold text-white">
+                  <h3 className="mb-2 font-display text-headline-md text-on-surface">
                     {project.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="mb-4 text-sm text-gray-300">
+                  <p className="mb-4 text-body-md text-on-surface-muted">
                     {project.description}
                   </p>
 
@@ -146,7 +146,7 @@ function Home() {
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2 py-1 text-[10px] text-white bg-gray-800"
+                          className="px-2 py-1 font-mono rounded-full bg-surface-container-high text-label-sm text-on-surface-muted"
                         >
                           {tech}
                         </span>
@@ -155,11 +155,11 @@ function Home() {
                   )}
 
                   {/* Live Demo & Github */}
-                  <div className="flex gap-4">
+                  <div className="flex flex-wrap items-center gap-4">
                     {project.liveDemo && (
                       <a
                         href={project.liveDemo}
-                        className="text-white hover:underline"
+                        className="font-semibold text-primary text-label-lg hover:underline"
                       >
                         Live Demo
                       </a>
@@ -167,7 +167,7 @@ function Home() {
                     {project.github && (
                       <a
                         href={project.github}
-                        className="text-white hover:underline"
+                        className="font-semibold text-primary text-label-lg hover:underline"
                       >
                         GitHub
                       </a>
@@ -176,7 +176,7 @@ function Home() {
                     {project.github && (
                       <a
                         href={project.github}
-                        className="flex items-center gap-1 px-2 py-1 text-[8px] text-white border border-white rounded-lg shadow hover:shadow-xl hover:shadow-red-600"
+                        className="flex items-center gap-1 px-3 py-1 font-mono transition-colors border rounded-full border-outline text-label-sm text-on-surface duration-state hover:border-accent hover:text-accent"
                       >
                         <img
                           src={starIcon}
@@ -190,11 +190,11 @@ function Home() {
 
                   {/* GitHub Issues */}
                   {project.gitissue && (
-                    <p className="mt-4 text-sm text-gray-500">
+                    <p className="mt-4 text-body-md text-on-surface-muted">
                       Want to contribute? Check opened{" "}
                       <a
                         href={project.gitissue}
-                        className="text-blue-500 hover:underline"
+                        className="text-accent hover:underline"
                       >
                         issues
                       </a>
@@ -203,11 +203,11 @@ function Home() {
 
                   {/* Non-Tech Project Link */}
                   {project.link && (
-                    <p className="text-sm">
+                    <p className="text-body-md text-on-surface-muted">
                       Link:{" "}
                       <a
                         href={project.link}
-                        className="text-blue-500 hover:underline"
+                        className="text-accent hover:underline"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -223,24 +223,24 @@ function Home() {
         {/* Projects */}
 
         {/* Skills */}
-        <section id="skills" className="text-white bg-black/20">
-          <div className="max-w-6xl px-4 py-20 mx-auto">
-            <h2 className="mb-12 text-3xl font-bold text-center md:text-4xl">
+        <section id="skills" className="bg-surface/40 text-on-surface">
+          <div className="max-w-container px-6 py-16 mx-auto">
+            <h2 className="mb-12 font-display text-headline-lg-mobile text-center text-on-surface md:text-headline-lg">
               {headings.skills}
             </h2>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
               {skills.map((group) => (
                 <div
                   key={group.category}
-                  className="p-6 border border-gray-700"
+                  className="p-6 border rounded-lg border-outline/60 bg-surface-container"
                 >
-                  <h3 className="mb-4 text-xl font-bold text-white">
+                  <h3 className="mb-4 text-title-lg text-on-surface">
                     {group.category}
                   </h3>
-                  <ul className="space-y-2 text-gray-300">
+                  <ul className="space-y-2 text-body-md text-on-surface-muted">
                     {group.skills.map((skill) => (
                       <li key={skill} className="flex items-center">
-                        <span className="w-2 h-2 mr-3 bg-white rounded-full" />
+                        <span className="w-2 h-2 mr-3 rounded-full bg-primary" />
                         {skill}
                       </li>
                     ))}
