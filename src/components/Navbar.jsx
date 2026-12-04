@@ -37,9 +37,9 @@ function Navbar() {
               <Link
                 key={link.to}
                 to={link.to}
-                className={`${
+                className={`relative ${
                   location.pathname === link.to
-                    ? 'text-primary font-semibold'
+                    ? 'text-primary font-semibold after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-full after:bg-accent after:content-[""]'
                     : 'text-on-surface-muted hover:text-on-surface'
                 } transition-colors duration-state`}
               >
@@ -69,10 +69,10 @@ function Navbar() {
               key={link.to}
               to={link.to}
               onClick={() => setIsOpen(false)}
-              className={`block px-6 py-3 ${
+              className={`block px-6 py-3 border-l-2 ${
                 location.pathname === link.to
-                  ? 'text-primary font-semibold bg-surface-container'
-                  : 'text-on-surface-muted hover:text-on-surface hover:bg-surface-container'
+                  ? 'text-primary font-semibold bg-surface-container border-accent'
+                  : 'text-on-surface-muted hover:text-on-surface hover:bg-surface-container border-transparent'
               }`}
               aria-current={location.pathname === link.to ? 'page' : undefined}
             >

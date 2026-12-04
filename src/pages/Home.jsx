@@ -52,7 +52,7 @@ function Home() {
               </Link>
               <Link
                 to="/contact"
-                className="px-6 py-3 font-semibold transition-colors border rounded-full border-outline text-on-surface duration-state hover:border-primary hover:text-primary"
+                className="px-6 py-3 font-semibold transition-colors rounded-full bg-accent text-on-accent duration-state hover:bg-accent-container hover:text-on-accent-container"
               >
                 Contact Me
               </Link>
