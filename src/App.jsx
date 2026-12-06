@@ -6,6 +6,8 @@ import Footer from './components/Footer'
 const Home = lazy(() => import('./pages/Home'))
 const BlogList = lazy(() => import('./pages/BlogList'))
 const BlogPost = lazy(() => import('./pages/BlogPost'))
+const Services = lazy(() => import('./pages/Services'))
+const Projects = lazy(() => import('./pages/Projects'))
 const CV = lazy(() => import('./pages/CV'))
 const RequestService = lazy(() => import('./pages/RequestService'))
 const Contact = lazy(() => import('./pages/Contact'))
@@ -28,6 +30,8 @@ function Layout() {
             <Route path="/" element={<Home />} />
             <Route path="/blog" element={<BlogList />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/projects" element={<Projects />} />
             <Route path="/cv" element={<CV />} />
             <Route path="/request-service" element={<RequestService />} />
             <Route path="/contact" element={<Contact />} />

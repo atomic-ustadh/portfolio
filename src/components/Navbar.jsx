@@ -17,7 +17,8 @@ function Navbar() {
   const links = [
     { to: '/', label: 'Home' },
     { to: '/blog', label: 'Blog' },
-    { to: '/#services', label: 'Services' },
+    { to: '/services', label: 'Services' },
+    { to: '/projects', label: 'Projects' },
     { to: '/cv', label: 'CV' },
     { to: '/contact', label: 'Contact' },
   ]
@@ -32,7 +33,7 @@ function Navbar() {
             atomic <br></br> ustadh
           </Link>
 
-          <div className="hidden space-x-8 md:flex">
+          <div className="hidden space-x-6 md:flex">
             {links.map((link) => (
               <Link
                 key={link.to}
