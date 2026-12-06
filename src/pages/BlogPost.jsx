@@ -27,29 +27,40 @@ function BlogPost() {
   const date = post.date instanceof Date ? post.date : new Date()
 
   return (
-    <div className="min-h-screen pt-24 pb-12 bg-surface">
+    <div className="min-h-screen pt-16 bg-surface">
       <SEO title={post.title} description={post.excerpt} />
-      <article className="max-w-3xl px-6 mx-auto">
-        <Link to="/blog" className="inline-block mb-8 font-mono text-label-sm uppercase tracking-wider text-on-surface-muted transition-colors duration-state hover:text-primary">
-          ← Back to Blog
-        </Link>
 
-        <h1 className="mb-4 font-display text-display-lg-mobile text-on-surface md:text-display-lg">{post.title}</h1>
+      <header className="bg-accent text-on-accent">
+        <div className="px-6 py-16 mx-auto max-w-container">
+          <Link to="/blog" className="inline-block mb-10 font-mono tracking-wider uppercase transition-colors text-label-sm text-on-accent/70 duration-state hover:text-on-accent">
+            ← Back to Blog
+          </Link>
 
-        <div className="mb-8 font-mono text-label-sm text-on-surface-muted">
-          <span>{date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
-        </div>
+          <div className="max-w-3xl">
+            <h1 className="mb-6 font-display text-display-lg-mobile text-on-accent md:text-display-lg">
+              {post.title}
+            </h1>
 
-        {post.tags?.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-8">
-            {post.tags.map((tag) => (
-              <span key={tag} className="px-3 py-1 font-mono rounded-full bg-surface-container-high text-label-sm text-on-surface-muted">
-                {tag}
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="font-mono tracking-wider uppercase text-label-sm text-on-accent/80">
+                {date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
               </span>
-            ))}
-          </div>
-        )}
 
+              {post.tags?.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {post.tags.map((tag) => (
+                    <span key={tag} className="px-3 py-1 font-mono border rounded-full border-on-accent/30 text-label-sm text-on-accent">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <article className="max-w-5xl px-6 py-16 mx-auto">
         <div
           className="article-prose"
           dangerouslySetInnerHTML={{ __html: post.content || '' }}

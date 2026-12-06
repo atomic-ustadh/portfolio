@@ -24,8 +24,8 @@ function Navbar() {
   ]
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 text-on-surface transition-all duration-300 ${
-      isScrolled ? 'bg-surface/70 backdrop-blur-md' : 'bg-transparent'
+    <nav className={`fixed top-0 left-0 right-0 z-50 text-on-surface transition-all duration-300 border-b ${
+      isScrolled ? 'bg-surface border-outline' : 'bg-transparent border-transparent'
     }`}>
       <div className="max-w-container px-6 mx-auto lg:px-8">
         <div className="flex items-center justify-between h-16">
